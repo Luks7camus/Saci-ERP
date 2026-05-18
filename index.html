@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SACI ERP — Sistema de automação comercial completo para restaurantes, farmácias, , oficinas e mercadinhoslojas." />
+  <title>SACI ERP — Automação Comercial Inteligente</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="logo-saci.png" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       MODAL — ÁREA DO CLIENTE (LOGIN)
+  ══════════════════════════════════════ -->
+  <div class="modal-overlay" id="modalLogin" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modalLogin')" aria-label="Fechar">✕</button>
+      <div class="modal-logo">
+        <img src="logo-saci.png" alt="SACI ERP" />
+      </div>
+      <h2 id="loginTitle">Área do Cliente</h2>
+      <p class="modal-sub">Acesse o painel de gerenciamento do seu sistema.</p>
+      <form class="modal-form" id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="loginEmail">E-mail ou CNPJ</label>
+          <input type="text" id="loginEmail" placeholder="seu@email.com ou 00.000.000/0001-00" autocomplete="username" />
+          <span class="form-error" id="erro-loginEmail"></span>
+        </div>
+        <div class="form-group">
+          <label for="loginSenha">Senha</label>
+          <div class="input-pass-wrap">
+            <input type="password" id="loginSenha" placeholder="Sua senha" autocomplete="current-password" />
+            <button type="button" class="toggle-pass" onclick="togglePass('loginSenha', this)" aria-label="Mostrar senha">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <span class="form-error" id="erro-loginSenha"></span>
+        </div>
+        <div class="form-row-check">
+          <label class="checkbox-label"><input type="checkbox" id="lembrar" /> Lembrar acesso</label>
+          <a href="#" class="forgot-link">Esqueci minha senha</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+          Acessar painel
+        </button>
+        <p class="modal-note">Problemas para acessar? <a href="https://wa.me/5581997571899" target="_blank">📱 Fale com o suporte</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       MODAL — TRABALHE CONOSCO
+  ══════════════════════════════════════ -->
+  <div class="modal-overlay" id="modalTrabalhe" role="dialog" aria-modal="true" aria-labelledby="trabalheTitle">
+    <div class="modal-box modal-box--lg">
+      <button class="modal-close" onclick="closeModal('modalTrabalhe')" aria-label="Fechar">✕</button>
+      <div class="modal-icon-header">
+        <div class="modal-icon-circle">💼</div>
+      </div>
+      <h2 id="trabalheTitle">Trabalhe Conosco</h2>
+      <p class="modal-sub">Faça parte do time SACI. Envie seu currículo e entraremos em contato.</p>
+      <div class="modal-form" style="text-align:center; padding: 1rem 0;">
+        <p style="color: var(--text-muted, #aaa); margin-bottom: 1.5rem;">
+          Preencha nosso formulário de candidatura. É rápido e você pode anexar seu currículo diretamente por lá.
+        </p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe2lUAyCd-sl9VWVP6l_YnlaVior-2hySojEI1392ofAlqKJA/viewform?usp=header" target="_blank" class="btn btn-primary btn-full" style="display:flex; justify-content:center;">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/>
+          </svg>
+          Acessar formulário de candidatura
+        </a>
+        <p class="modal-note" style="margin-top:1rem;">Dúvidas? <a href="https://wa.me/5581997571899" target="_blank">📱 Fale com a gente</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════ -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <img src="logo-saci.png" alt="SACI ERP" class="logo-img" />
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#beneficios">Benefícios</a>
+        <a href="#setores">Setores</a>
+        <a href="#como-funciona">Como Funciona</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#" class="nav-btn-ghost" onclick="openModal('modalTrabalhe'); return false;">💼 Trabalhe Conosco</a>
+        <a href="#" class="nav-btn-outline" onclick="openModal('modalLogin'); return false;">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          Área do Cliente
+        </a>
+        <a href="#contato" class="nav-cta">Fale Conosco</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       HERO
+  ══════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="container hero-inner">
+      <div class="hero-content" data-animate>
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Sistema homologado pela SEFAZ
+        </div>
+        <h1 class="hero-headline">
+           SACI, <span class="highlight">simples</span>
+          <span class="highlight">como um click.</span><br/><br/>
+          <em>Do caixa ao estoque.</em>
+        </h1>
+        <p class="hero-sub">
+          O SACI une PDV, gestão fiscal, controle de estoque e relatórios gerenciais
+          em uma plataforma simples — feita para quem toca o negócio na prática.
+        </p>
+        <div class="hero-actions">
+          <a href="#contato" class="btn btn-primary">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            Fale com um consultor
+          </a>
+          <a href="#demo" class="btn btn-outline">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16"/>
+            </svg>
+            Solicitar demonstração
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item"><strong>+300</strong><span>empresas ativas</span></div>
+          <div class="trust-divider"></div>
+          <div class="trust-item"><strong>25 anos</strong><span>no mercado</span></div>
+          <div class="trust-divider"></div>
+          <div class="trust-item"><strong>99%</strong><span>satisfação</span></div>
+        </div>
+      </div>
+
+      <!-- Mockup do sistema -->
+      <!-- Mockup do sistema — dispositivos reais -->
+<div class="hero-mockup" data-animate data-delay="200">
+  <div class="devices-scene">
+
+    <!-- DESKTOP (imagem 1) -->
+    <div class="device device-desktop">
+      <div class="device-screen">
+        <img src="preview.png" alt="SACI PDV - Caixa" />
+      </div>
+      <div class="device-stand"></div>
+      <div class="device-base"></div>
+    </div>
+
+    <!-- LAPTOP (imagem 2) -->
+    <div class="device device-laptop">
+      <div class="device-lid">
+        <div class="device-screen">
+          <img src="preview2.png" alt="SACI Web - Dashboard" />
+        </div>
+      </div>
+      <div class="device-keyboard"></div>
+    </div>
+
+    <!-- CELULAR (imagem 3) -->
+    <div class="device device-phone">
+      <div class="device-notch"></div>
+      <div class="device-screen">
+        <img src="preview3.png" alt="SACI Mobile" />
+      </div>
+      <div class="device-home"></div>
+    </div>
+
+  </div>
+  <div class="mockup-glow"></div>
+</div>
+    </div>
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#141414"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       BENEFÍCIOS
+  ══════════════════════════════════════ -->
+  <section class="section bg-dark2" id="beneficios">
+    <div class="container">
+      <div class="section-header light" data-animate>
+        <p class="section-label">Por que escolher o SACI</p>
+        <h2>Tudo que seu negócio precisa,<br/><span>em um só sistema</span></h2>
+        <p class="section-desc">Chega de planilha, chega de retrabalho. O SACI centraliza a operação para você vender mais e se preocupar menos.</p>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-card" data-animate data-delay="0">
+          <div class="benefit-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><polyline points="16,7 12,3 8,7"/><line x1="12" y1="12" x2="12" y2="17"/><line x1="9.5" y1="14.5" x2="14.5" y2="14.5"/></svg></div>
+          <h3>Controle de Estoque</h3>
+          <p>Entradas, saídas, alertas de ruptura e inventário em tempo real. Nunca mais vender o que não tem.</p>
+        </div>
+        <div class="benefit-card" data-animate data-delay="80">
+          <div class="benefit-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg></div>
+          <h3>Emissão Fiscal Integrada</h3>
+          <p>NFC-e, NF-e e notas de importação direto do sistema, homologado em todos os estados.</p>
+        </div>
+        <div class="benefit-card" data-animate data-delay="160">
+          <div class="benefit-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+          <h3>Relatórios Gerenciais</h3>
+          <p>Dashboards de vendas, DRE simplificado, ranking de produtos e análise de margem. Decisão com dados.</p>
+        </div>
+        <div class="benefit-card" data-animate data-delay="240">
+          <div class="benefit-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>Gestão de Clientes (CRM)</h3>
+          <p>Histórico de compras, programa de fidelidade, limite de crédito e comunicação direta com o cliente.</p>
+        </div>
+        <div class="benefit-card" data-animate data-delay="320">
+          <div class="benefit-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Segurança e Backup</h3>
+          <p>Dados criptografados com backup automático em nuvem. Suas informações protegidas 24h por dia.</p>
+        </div>
+        <div class="benefit-card" data-animate data-delay="400">
+          <div class="benefit-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3>Suporte Especializado</h3>
+          <p>Equipe técnica via WhatsApp, chat e telefone. Tempo médio de resposta: menos de 10 minutos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SETORES
+  ══════════════════════════════════════ -->
+  <section class="section bg-black" id="setores">
+    <div class="container">
+      <div class="section-header light" data-animate>
+        <p class="section-label">Soluções por Segmento</p>
+        <h2>Desenvolvido para o seu <span>tipo de negócio</span></h2>
+        <p class="section-desc">Cada setor tem suas particularidades. O SACI já vem configurado para as regras do negócio do seu segmento.</p>
+      </div>
+      <div class="sectors-grid">
+        <div class="sector-card" data-animate data-delay="0"><div class="sector-emoji">🍽️</div><h3>Restaurantes & Bares</h3><ul class="pain-list"></ul><p class="sector-solution">Comanda eletrônica integrada ao PDV, controle de ficha técnica e integração com delivery.</p><a href="#contato" class="sector-link">Saiba mais →</a></div>
+        <div class="sector-card" data-animate data-delay="80"><div class="sector-emoji">🔧</div><h3>Oficinas Mecânicas</h3><ul class="pain-list"></ul><p class="sector-solution">Ordem de serviço digital, catálogo de peças, histórico por placa e agendamento online.</p><a href="#contato" class="sector-link">Saiba mais →</a></div>
+        <div class="sector-card" data-animate data-delay="160"><div class="sector-emoji">🛒</div><h3>Mercadinhos & Padarias</h3><ul class="pain-list"></ul><p class="sector-solution">PDV ágil com leitor de código de barras, fechamento de caixa automático e balanço diário.</p><a href="#contato" class="sector-link">Saiba mais →</a></div>
+        <div class="sector-card" data-animate data-delay="240"><div class="sector-emoji">📦</div><h3>Distribuidoras</h3><ul class="pain-list"></ul><p class="sector-solution">Controle de estoque, venda rápida no balcão, entrega integrada e gestão de clientes.</p><a href="#contato" class="sector-link">Saiba mais →</a></div>
+        <div class="sector-card" data-animate data-delay="320"><div class="sector-emoji">👗</div><h3>Lojas & Varejo em Geral</h3><ul class="pain-list"></ul><p class="sector-solution">Gestão de grade, crediário próprio com carnê, boleto e integração com maquininhas.</p><a href="#contato" class="sector-link">Saiba mais →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       COMO FUNCIONA
+  ══════════════════════════════════════ -->
+  <section class="section bg-dark2" id="como-funciona">
+    <div class="container">
+      <div class="section-header light" data-animate>
+        <p class="section-label">Processo simples</p>
+        <h2>Da contratação ao pleno <span>funcionamento</span></h2>
+        <p class="section-desc">Sem complicação, sem surpresa. Você foca no negócio, a gente cuida da tecnologia.</p>
+      </div>
+      <div class="steps-wrap">
+        <div class="steps-line"></div>
+        <div class="step" data-animate data-delay="0">
+          <div class="step-num">01</div>
+          <div class="step-content"><h3>Diagnóstico do Negócio</h3><p>Um consultor nosso analisa sua operação gratuitamente: volume de vendas, regime fiscal, necessidades específicas do setor. Sem custo e sem compromisso.</p></div>
+        </div>
+        <div class="step" data-animate data-delay="150">
+          <div class="step-num">02</div>
+          <div class="step-content"><h3>Implantação do Sistema</h3><p>Configuramos o SACI do zero para o seu negócio: cadastro de produtos, parâmetros fiscais, integração com equipamentos e treinamento completo da equipe.</p></div>
+        </div>
+        <div class="step" data-animate data-delay="300">
+          <div class="step-num">03</div>
+          <div class="step-content"><h3>Suporte Contínuo</h3><p>Após a implantação, nossa equipe técnica fica ao seu lado. Atualizações automáticas, suporte por WhatsApp e visitas técnicas quando necessário.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       DEPOIMENTOS
+  ══════════════════════════════════════ -->
+  <section class="section bg-black" id="depoimentos">
+    <div class="container">
+      <div class="section-header light" data-animate>
+        <p class="section-label">O que dizem nossos clientes</p>
+        <h2>Negócios reais, <span>resultados reais</span></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card" data-animate data-delay="0">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Antes do SACI, eu não sabia quanto tinha em estoque nem quanto estava ganhando de verdade. Hoje fecho o mês com clareza total. Recomendo demais!"</blockquote>
+          <div class="testimonial-author"><div class="author-avatar" style="background:#F7941D">MR</div><div><strong>Marcos Ribeiro</strong><span>Dono · Mercadinho Ribeiro, Fortaleza-CE</span></div></div>
+        </div>
+        <div class="testimonial-card featured" data-animate data-delay="100">
+          <div class="stars">★★★★★</div>
+          <blockquote>"A implantação foi muito tranquila. O suporte resolveu tudo rapidinho. Minha farmácia emite NF-e e controla lote automaticamente. Não trocaria por nada."</blockquote>
+          <div class="testimonial-author"><div class="author-avatar" style="background:#777">AC</div><div><strong>Ana Cristina Souza</strong><span>Gestora · Farmácia Saúde Total, Recife-PE</span></div></div>
+        </div>
+        <div class="testimonial-card" data-animate data-delay="200">
+          <div class="stars">★★★★★</div>
+          <blockquote>"A ordem de serviço eletrônica mudou minha oficina. Clientes recebem orçamento por WhatsApp e aprovar o serviço ficou muito mais fácil. Vendi 30% mais."</blockquote>
+          <div class="testimonial-author"><div class="author-avatar" style="background:#F7941D">JO</div><div><strong>José Oliveira</strong><span>Proprietário · Auto Center JO, São Paulo-SP</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       DEMO / FORMULÁRIO
+  ══════════════════════════════════════ -->
+  <section class="section demo-section bg-dark2" id="demo">
+    <div class="container">
+      <div class="demo-inner" data-animate>
+        <div class="demo-text">
+          <p class="section-label">Demonstração gratuita</p>
+          <h2>Veja o SACI funcionando<br/><span>no seu tipo de negócio</span></h2>
+          <p>Nosso consultor agenda uma demo personalizada, mostrando exatamente as funcionalidades que fazem sentido para sua empresa.</p>
+          <ul class="demo-checklist">
+            <li><span class="check">✓</span> Sem compromisso de contratação</li>
+            <li><span class="check">✓</span> Demo ao vivo por videoconferência ou presencial</li>
+            <li><span class="check">✓</span> Orçamento personalizado ao final</li>
+            <li><span class="check">✓</span> Suporte para migração de sistema atual</li>
+          </ul>
+        </div>
+        <div class="demo-form demo-form--simple">
+          <h3>Agende sua demonstração</h3>
+          <p>Preencha nosso formulário rápido e um consultor entrará em contato para agendar a demo no melhor horário pra você.</p>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSc721IKRmg6LeqHxIuk-XohCZFw0sTZZsRfYVZmHW-IV8uCoQ/viewform?usp=header" target="_blank" class="btn btn-primary btn-full" style="margin-top:1.5rem; display:flex; justify-content:center;">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/>
+            </svg>
+            Acessar formulário de demonstração
+          </a>
+          <p class="form-privacy" style="margin-top:1rem;">🔒 Seus dados são protegidos e não serão compartilhados.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       CTA FINAL
+  ══════════════════════════════════════ -->
+  <section class="section cta-section" id="contato">
+    <div class="container">
+      <div class="cta-inner" data-animate>
+        <div class="cta-badge">Pronto para começar?</div>
+        <h2>Automatize seu negócio hoje.<br/>Seu concorrente não está esperando.</h2>
+        <p>Fale agora com um consultor e descubra como o SACI pode transformar sua operação em menos de 30 dias.</p>
+        <div class="cta-actions">
+          <a href="https://wa.me/5581997571899?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20o%20SACI%20ERP." target="_blank" class="btn btn-primary btn-lg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Chamar no WhatsApp
+          </a>
+          <a href="#demo" class="btn btn-ghost btn-lg">Quero agendar uma demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="logo footer-logo">
+          <img src="logo-saci.png" alt="SACI ERP" class="logo-img" />
+        </a>
+        <p>Automação comercial inteligente para pequenas e médias empresas.</p>
+        <a href="https://wa.me/5581997571899" class="whatsapp-link" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          (81) 99757-1899
+        </a>
+      </div>
+      <div class="footer-col">
+        <h4>Sistema</h4>
+        <ul>
+          <li><a href="#beneficios">Benefícios</a></li>
+          <li><a href="#setores">Setores atendidos</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#demo">Solicitar demo</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#">Sobre nós</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#" onclick="openModal('modalTrabalhe'); return false;" class="footer-highlight">💼 Trabalhe Conosco</a></li>
+          <li><a href="#">Política de privacidade</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Acesso</h4>
+        <ul>
+          <li><a href="#" onclick="openModal('modalLogin'); return false;" class="footer-cta-link">→ Área do Cliente</a></li>
+          <li><a href="#">Suporte técnico</a></li>
+          <li><a href="#">Atualizações</a></li>
+          <li><a href="#">Status do sistema</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© 2025 SACI ERP · Todos os direitos reservados</span>
+        <span>Pernambuco, PE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante WhatsApp -->
+  <a href="https://wa.me/5581997571899?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20o%20SACI%20ERP." class="whatsapp-float" target="_blank" aria-label="Falar no WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
